@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "806e9b56-6458-4510-972e-29b2a56b9436",
+    "name": "Library TV",
+    "description": "Turns your library into always-on Live TV channels: a movie channel that never stops, plus one channel for every TV series, with a full programme guide.",
+    "overview": "Always-on Live TV channels from your own library",
+    "owner": "Nathan118-S",
+    "category": "Live TV",
+    "imageUrl": "",
+    "versions": [
+      {
+        "version": "1.0.1.0",
+        "changelog": "Works on every Jellyfin 12.x release (12.0 and newer).",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://nathan118-s.github.io/jellyfin-plugin-librarytv/librarytv_1.0.1.0.zip",
+        "checksum": "5d5ab3587903ff44f49d139beebf2e04",
+        "timestamp": "2026-12-09T02:24:35Z"
+      }
+    ]
+  }
+]
