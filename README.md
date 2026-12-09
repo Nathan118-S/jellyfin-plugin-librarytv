@@ -13,7 +13,10 @@ The channels show up in Jellyfin's normal **Live TV** section, with a full progr
 1. In Jellyfin, go to **Dashboard → Plugins → Repositories** (on some versions: *Plugins → Catalog → ⚙ Settings*)
    and add a repository:
    - **Name:** Library TV
-   - **URL:** `https://raw.githubusercontent.com/Nathan118-S/jellyfin-plugin-librarytv/main/manifest.json`
+   - **URL:** `https://nathan118-s.github.io/jellyfin-plugin-librarytv/manifest.json`
+
+     (If that address is blocked on your network, this one serves the same files:
+     `https://raw.githubusercontent.com/Nathan118-S/jellyfin-plugin-librarytv/main/manifest.json`)
 2. Open the **Catalog**, find **Library TV** under *Live TV*, and click **Install**.
 3. Restart Jellyfin.
 
