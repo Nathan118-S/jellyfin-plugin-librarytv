@@ -9,12 +9,12 @@
     "imageUrl": "",
     "versions": [
       {
-        "version": "1.0.0.0",
-        "changelog": "Initial release.",
-        "targetAbi": "12.4.0.0",
-        "sourceUrl": "https://raw.githubusercontent.com/Nathan118-S/jellyfin-plugin-librarytv/main/release/librarytv_1.0.0.0.zip",
-        "checksum": "9435f5c0a0637ac9da9b57191884b25a",
-        "timestamp": "2026-12-09T02:14:45Z"
+        "version": "1.0.1.0",
+        "changelog": "Works on every Jellyfin 12.x release (12.0 and newer).",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/Nathan118-S/jellyfin-plugin-librarytv/main/release/librarytv_1.0.1.0.zip",
+        "checksum": "5d5ab3587903ff44f49d139beebf2e04",
+        "timestamp": "2026-12-09T02:24:35Z"
       }
     ]
   }

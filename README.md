@@ -20,11 +20,11 @@ The channels show up in Jellyfin's normal **Live TV** section, with a full progr
 The plugin then adds itself to Live TV on its own: an **M3U tuner** and an **XMLTV guide**, both named
 Library TV under *Dashboard → Live TV*. After a minute or so, open **Live TV** in any client.
 
-**Manual install:** download `release/librarytv_1.0.0.0.zip`, unzip it into a new folder named
-`LibraryTV_1.0.0.0` inside Jellyfin's plugin folder (Docker: `/config/plugins/`; Linux: `/var/lib/jellyfin/plugins/`;
+**Manual install:** download `release/librarytv_1.0.1.0.zip`, unzip it into a new folder named
+`LibraryTV_1.0.1.0` inside Jellyfin's plugin folder (Docker: `/config/plugins/`; Linux: `/var/lib/jellyfin/plugins/`;
 Windows: `%ProgramData%\Jellyfin\Server\plugins\`), then restart Jellyfin.
 
-Requires **Jellyfin 12.4** (the version it was built and tested against).
+Requires **Jellyfin 12.0 or newer**.
 
 ## Settings
 
