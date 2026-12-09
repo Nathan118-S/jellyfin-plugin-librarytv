@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Library TV</title>
+</head>
+<body>
+<div id="LibraryTvConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+     data-require="emby-input,emby-button,emby-select,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="LibraryTvConfigForm">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Library TV</h2>
+                    <p>Always-on Live TV channels from your own library: a movie channel that never stops,
+                        and a channel for every TV series. Channels appear under <b>Live TV</b> with a full guide.</p>
+                </div>
+
+                <!-- Channels -->
+                <div class="verticalSection">
+                    <h3 class="sectionTitle">Channels</h3>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="EnableMovieChannel" />
+                            <span>Movie channel</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Plays every movie, reshuffled each time the whole collection has aired.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="MovieChannelName" label="Movie channel name" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="MovieChannelNumber" min="1" label="Movie channel number" />
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="EnableSeriesChannels" />
+                            <span>One channel per TV series</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="FirstSeriesChannelNumber" min="1" label="First series channel number" />
+                        <div class="fieldDescription">New series get the next free number. Existing channels keep theirs.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="MinimumEpisodes" min="1" label="Minimum episodes for a channel" />
+                    </div>
+                    <div class="checkboxContainer">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="ShuffleEpisodes" />
+                            <span>Shuffle episodes (otherwise air in season/episode order)</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="IncludeSpecials" />
+                            <span>Include specials (season 0)</span>
+                        </label>
+                    </div>
+
+                    <h3 class="sectionTitle">Libraries</h3>
+                    <div class="fieldDescription">Leave everything unticked to use all libraries.</div>
+                    <div id="LibraryList"></div>
+                </div>
+
+                <!-- Encoding -->
+                <div class="verticalSection">
+                    <h3 class="sectionTitle">Stream quality</h3>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="Resolution" label="Resolution">
+                            <option value="1920x1080">1080p</option>
+                            <option value="1280x720">720p</option>
+                            <option value="854x480">480p</option>
+                        </select>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="FrameRate" min="10" max="60" label="Frame rate" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="VideoBitrateKbps" min="500" label="Video bitrate (kbit/s)" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="AudioBitrateKbps" min="64" label="Audio bitrate (kbit/s)" />
+                    </div>
+                    <div class="selectContainer">
+                        <select is="emby-select" id="VideoEncoder" label="Video encoder">
+                            <option value="libx264">Software (libx264)</option>
+                            <option value="h264_nvenc">NVIDIA NVENC</option>
+                            <option value="h264_qsv">Intel Quick Sync</option>
+                            <option value="h264_amf">AMD AMF</option>
+                            <option value="h264_videotoolbox">Apple VideoToolbox</option>
+                        </select>
+                        <div class="fieldDescription">Each channel being watched runs one encode. Hardware encoders cut CPU use a lot.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="EncoderPreset" label="Encoder preset" />
+                        <div class="fieldDescription">libx264: ultrafast…veryslow (default veryfast). NVENC: p1…p7. Leave empty for the encoder default.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="PreferredAudioLanguage" label="Preferred audio language" />
+                        <div class="fieldDescription">Three-letter code such as eng, fre or jpn. Empty uses each file's default track.</div>
+                    </div>
+                </div>
+
+                <!-- Live TV -->
+                <div class="verticalSection">
+                    <h3 class="sectionTitle">Live TV</h3>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" id="GuideDays" min="1" max="14" label="Days of guide data" />
+                    </div>
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input is="emby-checkbox" type="checkbox" id="AutoRegisterLiveTv" />
+                            <span>Add Library TV to Live TV automatically</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Creates an M3U tuner and an XMLTV guide provider named Library TV.</div>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="ServerUrlOverride" label="Server URL as seen by Jellyfin itself (optional)" />
+                        <div class="fieldDescription">Only needed if detection is wrong, e.g. http://127.0.0.1:8096. Detected: <span id="InternalBaseUrl"></span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                        <span>Save and update Live TV</span>
+                    </button>
+                </div>
+
+                <!-- Lineup -->
+                <div class="verticalSection" style="margin-top:2em;">
+                    <h3 class="sectionTitle">Lineup</h3>
+                    <div class="fieldDescription">Untick a series to remove its channel (applies on save).</div>
+                    <div id="ChannelList">Loading…</div>
+                </div>
+
+                <div class="verticalSection">
+                    <h3 class="sectionTitle">Manual setup</h3>
+                    <div class="fieldDescription">Only if you turned automatic setup off: add these under Dashboard → Live TV as an M3U tuner and an XMLTV guide.
+                        They contain a secret key; keep them private.</div>
+                    <div class="inputContainer"><input is="emby-input" type="text" id="PlaylistUrl" readonly label="M3U tuner URL" /></div>
+                    <div class="inputContainer"><input is="emby-input" type="text" id="GuideUrl" readonly label="XMLTV guide URL" /></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '806e9b56-6458-4510-972e-29b2a56b9436';
+            var page = document.querySelector('#LibraryTvConfigPage');
+            var seriesState = {};
+
+            function el(id) { return page.querySelector('#' + id); }
+
+            function escapeHtml(s) {
+                return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function fmtTime(iso) {
+                return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function loadLibraries(config) {
+                return ApiClient.getVirtualFolders().then(function (folders) {
+                    var html = '';
+                    folders.forEach(function (f) {
+                        if (f.CollectionType && ['movies', 'tvshows', 'mixed', 'homevideos'].indexOf(f.CollectionType) < 0) { return; }
+                        var checked = config.LibraryIds.indexOf(f.ItemId) >= 0 ? ' checked' : '';
+                        html += '<div class="checkboxContainer"><label class="emby-checkbox-label">'
+                            + '<input is="emby-checkbox" type="checkbox" class="chkLibrary" data-id="' + escapeHtml(f.ItemId) + '"' + checked + ' />'
+                            + '<span>' + escapeHtml(f.Name) + '</span></label></div>';
+                    });
+                    el('LibraryList').innerHTML = html;
+                });
+            }
+
+            function loadStatus() {
+                return ApiClient.fetch({ url: ApiClient.getUrl('LibraryTv/Status'), type: 'GET', dataType: 'json' }).then(function (status) {
+                    el('PlaylistUrl').value = status.PlaylistUrl;
+                    el('GuideUrl').value = status.GuideUrl;
+                    el('InternalBaseUrl').textContent = status.InternalBaseUrl;
+
+                    var rows = status.Channels.map(function (c) {
+                        var np = c.NowPlaying;
+                        var what = escapeHtml(np.Title);
+                        if (np.EpisodeTitle) {
+                            var se = (np.Season != null ? 'S' + np.Season : '') + (np.Episode != null ? 'E' + np.Episode : '');
+                            what = escapeHtml(se + ' ' + np.EpisodeTitle);
+                        }
+                        return '<tr><td style="padding:.3em 1em .3em 0;"><b>' + c.Number + '</b></td>'
+                            + '<td style="padding:.3em 1em .3em 0;">' + escapeHtml(c.Name) + '</td>'
+                            + '<td style="padding:.3em 1em .3em 0;opacity:.8;">' + what + ' <span style="opacity:.6">('
+                            + fmtTime(np.Start) + '–' + fmtTime(np.End) + ')</span></td>'
+                            + '<td style="padding:.3em 0;opacity:.6;">' + c.ItemCount + ' items · ' + c.LoopHours + ' h loop</td></tr>';
+                    }).join('');
+
+                    var html = '<table style="border-collapse:collapse;width:100%;">'
+                        + '<tr style="text-align:left;opacity:.7"><th>#</th><th>Channel</th><th>On now</th><th></th></tr>'
+                        + (rows || '<tr><td colspan="4">No channels yet: check that your libraries have been scanned.</td></tr>')
+                        + '</table>';
+
+                    if (status.Series.length) {
+                        html += '<h4 style="margin-top:1.5em;">Series</h4>';
+                        status.Series.forEach(function (s) {
+                            seriesState[s.Id] = !s.Excluded;
+                            html += '<div class="checkboxContainer"><label class="emby-checkbox-label">'
+                                + '<input is="emby-checkbox" type="checkbox" class="chkSeries" data-id="' + escapeHtml(s.Id) + '"' + (s.Excluded ? '' : ' checked') + ' />'
+                                + '<span>' + escapeHtml(s.Name) + ' <span style="opacity:.6">(' + s.EpisodeCount + ' episodes)</span></span></label></div>';
+                        });
+                    }
+
+                    el('ChannelList').innerHTML = html;
+                }).catch(function () {
+                    el('ChannelList').textContent = 'Could not load the lineup.';
+                });
+            }
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    el('EnableMovieChannel').checked = config.EnableMovieChannel;
+                    el('MovieChannelName').value = config.MovieChannelName;
+                    el('MovieChannelNumber').value = config.MovieChannelNumber;
+                    el('EnableSeriesChannels').checked = config.EnableSeriesChannels;
+                    el('FirstSeriesChannelNumber').value = config.FirstSeriesChannelNumber;
+                    el('MinimumEpisodes').value = config.MinimumEpisodes;
+                    el('ShuffleEpisodes').checked = config.ShuffleEpisodes;
+                    el('IncludeSpecials').checked = config.IncludeSpecials;
+                    el('Resolution').value = config.VideoWidth + 'x' + config.VideoHeight;
+                    el('FrameRate').value = config.FrameRate;
+                    el('VideoBitrateKbps').value = config.VideoBitrateKbps;
+                    el('AudioBitrateKbps').value = config.AudioBitrateKbps;
+                    el('VideoEncoder').value = config.VideoEncoder;
+                    el('EncoderPreset').value = config.EncoderPreset;
+                    el('PreferredAudioLanguage').value = config.PreferredAudioLanguage;
+                    el('GuideDays').value = config.GuideDays;
+                    el('AutoRegisterLiveTv').checked = config.AutoRegisterLiveTv;
+                    el('ServerUrlOverride').value = config.ServerUrlOverride;
+                    return Promise.all([loadLibraries(config), loadStatus()]);
+                }).finally(function () {
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            page.querySelector('#LibraryTvConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    config.EnableMovieChannel = el('EnableMovieChannel').checked;
+                    config.MovieChannelName = el('MovieChannelName').value;
+                    config.MovieChannelNumber = parseInt(el('MovieChannelNumber').value, 10) || 1;
+                    config.EnableSeriesChannels = el('EnableSeriesChannels').checked;
+                    config.FirstSeriesChannelNumber = parseInt(el('FirstSeriesChannelNumber').value, 10) || 2;
+                    config.MinimumEpisodes = parseInt(el('MinimumEpisodes').value, 10) || 1;
+                    config.ShuffleEpisodes = el('ShuffleEpisodes').checked;
+                    config.IncludeSpecials = el('IncludeSpecials').checked;
+                    var res = el('Resolution').value.split('x');
+                    config.VideoWidth = parseInt(res[0], 10);
+                    config.VideoHeight = parseInt(res[1], 10);
+                    config.FrameRate = parseInt(el('FrameRate').value, 10) || 30;
+                    config.VideoBitrateKbps = parseInt(el('VideoBitrateKbps').value, 10) || 6000;
+                    config.AudioBitrateKbps = parseInt(el('AudioBitrateKbps').value, 10) || 192;
+                    config.VideoEncoder = el('VideoEncoder').value;
+                    config.EncoderPreset = el('EncoderPreset').value.trim();
+                    config.PreferredAudioLanguage = el('PreferredAudioLanguage').value.trim();
+                    config.GuideDays = parseInt(el('GuideDays').value, 10) || 3;
+                    config.AutoRegisterLiveTv = el('AutoRegisterLiveTv').checked;
+                    config.ServerUrlOverride = el('ServerUrlOverride').value.trim();
+
+                    config.LibraryIds = Array.prototype.map.call(
+                        page.querySelectorAll('.chkLibrary:checked'), function (c) { return c.getAttribute('data-id'); });
+
+                    // Series that are listed and unticked are excluded; keep exclusions for series not listed.
+                    var excluded = config.ExcludedSeriesIds.filter(function (id) { return !(id in seriesState); });
+                    page.querySelectorAll('.chkSeries').forEach(function (c) {
+                        if (!c.checked) { excluded.push(c.getAttribute('data-id')); }
+                    });
+                    config.ExcludedSeriesIds = excluded;
+
+                    return ApiClient.updatePluginConfiguration(pluginId, config);
+                }).then(function (result) {
+                    return ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl('LibraryTv/Register') }).then(function () {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                        return loadStatus();
+                    });
+                }).catch(function (err) {
+                    console.error(err);
+                    Dashboard.alert('Saved, but updating Live TV failed. Check the server log.');
+                }).finally(function () {
+                    Dashboard.hideLoadingMsg();
+                });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

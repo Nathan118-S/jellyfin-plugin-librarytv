@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.LibraryTv.Tests/Jellyfin.Plugin.LibraryTv.Tests.csproj" />
+  <Project Path="Jellyfin.Plugin.LibraryTv/Jellyfin.Plugin.LibraryTv.csproj" />
+</Solution>
